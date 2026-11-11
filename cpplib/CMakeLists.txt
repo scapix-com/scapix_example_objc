@@ -12,11 +12,11 @@ FetchContent_MakeAvailable(cmodule)
 
 find_package(Scapix REQUIRED)
 
-file(GLOB_RECURSE bridge_headers CONFIGURE_DEPENDS ${CMAKE_CURRENT_LIST_DIR}/source/*.h)
+file(GLOB_RECURSE bridge_headers CONFIGURE_DEPENDS "${CMAKE_CURRENT_LIST_DIR}/source/*.h")
 scapix_add_target(cpplib "com.example.cpplib" "${bridge_headers}")
 
-file(GLOB_RECURSE sources CONFIGURE_DEPENDS ${CMAKE_CURRENT_LIST_DIR}/source/*)
-source_group(TREE ${CMAKE_CURRENT_LIST_DIR} FILES ${sources})
+file(GLOB_RECURSE sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_LIST_DIR}/source/*")
+source_group(TREE "${CMAKE_CURRENT_LIST_DIR}" FILES ${sources})
 target_sources(cpplib PRIVATE ${sources})
 
-target_include_directories(cpplib PUBLIC ${CMAKE_CURRENT_LIST_DIR})
+target_include_directories(cpplib PUBLIC "${CMAKE_CURRENT_LIST_DIR}")
